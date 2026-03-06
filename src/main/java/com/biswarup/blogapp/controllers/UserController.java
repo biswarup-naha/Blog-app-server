@@ -57,6 +57,16 @@ public class UserController {
         ));
     }
 
+    @PutMapping
+    public ResponseEntity<ApiResponse<UserDTO>> updateUser(@PathVariable String id,@RequestBody User user){
+        UserDTO updatedUser=userService.updateUser(Long.parseLong(id), user);
+        return ResponseEntity.ok(new ApiResponse<>(
+                true,
+                "user updated",
+                updatedUser
+        ));
+    }
+
     @PostMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deactivateUser(@PathVariable String id){
         userService.softDeleteUser(Long.parseLong(id));

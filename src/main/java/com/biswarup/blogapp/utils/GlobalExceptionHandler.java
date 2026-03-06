@@ -19,7 +19,7 @@ public class GlobalExceptionHandler {
     // Catch-all for any other unexpected errors (e.g., Database connection lost)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGlobal(Exception ex) {
-        ErrorResponse error = new ErrorResponse("Something went wrong!", HttpStatus.INTERNAL_SERVER_ERROR.value());
+        ErrorResponse error = new ErrorResponse("Something went wrong!" + ex.toString(), HttpStatus.INTERNAL_SERVER_ERROR.value());
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
